@@ -41,7 +41,10 @@ li {
 .days li{
     border: 0.1rem solid #000000;
     height: 14vh;
+    display: flex;
+    flex-direction: column;
 }
+
 .calendar {
     padding: 1rem;
 }
@@ -54,3 +57,7 @@ li {
     border-bottom: 0.2rem solid #000000;
 }
 
+.image {
+    height: 10vh;
+    width: 10vh
+}

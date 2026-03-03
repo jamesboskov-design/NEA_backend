@@ -14,6 +14,18 @@ let questionCounter = 0;
 let availableQuestions = [];
 let total_time_elapsed = 0
 
+let DAILY_BONUS = 0
+try {
+    DAILY_BONUS = localStorage.getItem("dailyRewardBonus")
+    localStorage.setItem("dailyRewardBonus", 0);
+
+} catch (err) {
+    DAILY_BONUS = 0
+}
+
+
+
+
 let questions = []
 
 const decodeHTML = txt => {
@@ -53,7 +65,7 @@ const TIMERLENGTH = 20;
 
 const startGame = () => {
     questionCounter = 0;
-    score = 0;
+    score = DAILY_BONUS;
     scoreText.innerText = score
     availableQuestions = [...questions];
     getNewQuestion();
