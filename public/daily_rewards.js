@@ -1,5 +1,5 @@
 const currentMonth = (new Date()).getMonth()
-const currentDay = 5//(new Date()).getDate()
+const currentDay = 4//(new Date()).getDate()
 const days = document.getElementsByClassName("days")[0]
 const monthName = document.getElementById("monthName")
 const notLoggedInMessage = document.getElementById("notLoggedInMessage")
@@ -41,8 +41,20 @@ async function getUserLoggedInStatus() {
     return result
 }
 
+async function getDaysClaimed() {
+    const response = await fetch("/getDaysClaimed");
+    const result = await response.json();
+    return result
+}
+
 async function init() {
     userLoggedInStatus = (await getUserLoggedInStatus()).loggedIn
+    daysClaimedJson = await getDaysClaimed()
+    let daysClaimed = []
+    
+    daysClaimedJson.forEach(dayClaimed => {
+        daysClaimed.push(dayClaimed["dateClaimed"])
+    });
 
     if(!userLoggedInStatus) {
         notLoggedInMessage.innerText = "Please log in to use the daily reward feature"
@@ -81,31 +93,60 @@ async function init() {
         days.appendChild(newDay)
     }
 
-    let claimButton = document.createElement('button');
-    claimButton.classList.add("btn")
+    for(let i=1; i<currentDay; i++) {
+        dayInQuestion = document.getElementById("day" + i)
+
+        let lineBreak = document.createElement("br")
+        dayInQuestion.appendChild(lineBreak)
+
+        let tick = document.createElement('img');
+        tick.setAttribute("src", "check.png")
+        tick.classList.add("image")
+
+        let cross = document.createElement('img');
+        cross.setAttribute("src", "cross.png")
+        cross.classList.add("image")
+
+        if(daysClaimed.includes(i)) {
+            dayInQuestion.appendChild(tick)
+        } else {
+            dayInQuestion.appendChild(cross)
+        }
+    }
 
     let lineBreak = document.createElement("br")
-
-    claimButton.innerText = "Claim daily reward"
-
     const today = document.getElementById("day" + (currentDay.toString()))
-    today.appendChild(lineBreak)
-    today.appendChild(claimButton)
 
-    claimButton.addEventListener("click", e => {
-        localStorage.setItem("dailyRewardBonus", 10);
+    console.log(daysClaimed, currentDay)
+
+    if(!daysClaimed.includes(currentDay)){
+        let claimButton = document.createElement('button');
+        claimButton.classList.add("btn")
+
+        claimButton.innerText = "Claim daily reward"
+        today.appendChild(lineBreak)
+        today.appendChild(claimButton)
         
-        fetch("/claimReward", {
-            method : "POST",
-            body : JSON.stringify({
-                monthClaimed: currentMonth,
-                dayClaimed: currentDay
-            }),
-            headers : {
-                "Content-type": "application/json; charset=UTF-8"
-            }
-        });
-    })
+        claimButton.addEventListener("click", e => {
+            localStorage.setItem("dailyRewardBonus", 10);
+            
+            fetch("/claimReward", {
+                method : "POST",
+                body : JSON.stringify({
+                    monthClaimed: currentMonth,
+                    dayClaimed: currentDay
+                }),
+                headers : {
+                    "Content-type": "application/json; charset=UTF-8"
+                }
+            });
+        })
+    } else {
+        let denialText = document.createElement('h3');
+        denialText.innerText = "Daily reward already claimed, come back tomorrow"
+        today.appendChild(lineBreak)
+        today.appendChild(denialText)
+    }
     }
 }
 

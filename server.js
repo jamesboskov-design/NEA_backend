@@ -29,6 +29,7 @@ const createTables = db.transaction(() => {
     db.prepare(`
         CREATE TABLE IF NOT EXISTS daysClaimed (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
+        userId INTEGER NOT NULL,
         currentMonth INTEGER NOT NULL,
         dateClaimed INTEGER NOT NULL
         )
@@ -211,7 +212,8 @@ app.post("/quizData", (req, res) => {
 })
 
 app.post("/claimReward", (req, res) => {
-    console.log(req.body)
+    const ourStatement = db.prepare("INSERT INTO daysClaimed (userId, currentMonth, dateClaimed) Values (?, ?, ?)")
+    const result = ourStatement.run(req.user.userid, req.body.monthClaimed, req.body.dayClaimed)
 })
 
 // get
@@ -221,6 +223,29 @@ app.get("/getQuizData", (req, res) => {
     const quizData = usernameSelector.all(req.user.userid)
 
     res.json(quizData)
+})
+
+app.get("/getDaysClaimed", (req, res) => {
+    let currentMonth = (new Date()).getMonth()
+
+    const currentMonthSelector = db.prepare("SELECT currentMonth FROM  daysClaimed")
+    const currentMonthSelectorRan = currentMonthSelector.get()
+
+    let dbCurrentMonth = 0
+
+    if (!(currentMonthSelectorRan == undefined)) {
+        dbCurrentMonth = currentMonthSelectorRan["currentMonth"]
+    }
+
+    if(!(currentMonth == dbCurrentMonth)) {
+        const generalDeleter = db.prepare("DELETE FROM daysClaimed")
+        const result = generalDeleter.run()
+    }
+
+    const daysClaimedSelector = db.prepare("SELECT dateClaimed FROM  daysClaimed WHERE userId = ?")
+    const daysClaimed = daysClaimedSelector.all(req.user.userid)
+    
+    res.json(daysClaimed)
 })
 
 app.get("/isUserLoggedIn", (req, res) => {
