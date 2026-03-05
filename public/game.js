@@ -36,8 +36,8 @@ const decodeHTML = txt => {
 
 fetch("https://opentdb.com/api.php?amount=10&type=multiple")
     .then( res => {
-        return res.json();
-    })
+            return res.json();
+                })
     .then(loadedQuestions => {
         questions = loadedQuestions.results.map( loadedQuestion => {
             const decoded_question = decodeHTML(loadedQuestion.question)
@@ -65,7 +65,7 @@ const TIMERLENGTH = 20;
 
 const startGame = () => {
     questionCounter = 0;
-    score = DAILY_BONUS;
+    score = Number(DAILY_BONUS);
     scoreText.innerText = score
     availableQuestions = [...questions];
     getNewQuestion();
@@ -75,15 +75,13 @@ const getNewQuestion = () => {
     if(availableQuestions.length == 0 || questionCounter > MAX_QUESTIONS-1){
 
         localStorage.setItem("quizScore", score);
-        
-        fetch("/claimReward", {
-            
-        })
 
-        fetch("/claimReward", {
+        fetch("/quizData", {
             method : "POST",
             body : JSON.stringify({
-                dayClaimed: currentDay
+                score: score,
+                time_elapsed: total_time_elapsed,
+                date_of_completion: new Date()
             }),
             headers : {
                 "Content-type": "application/json; charset=UTF-8"
