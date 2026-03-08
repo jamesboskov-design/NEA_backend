@@ -1,8 +1,11 @@
+/* sets background color for whole project */
+/* defines 1rem = 10px */
 :root {
     background-color: #FEBD17;
     font-size : 62.5%;
 }
 
+/* defines basic rules styling for all text */
 *{
     box-sizing: border-box;
     font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
@@ -11,11 +14,13 @@
     color: #F2F2F2
 }
 
+/* defines font for logo */
 @font-face {
     font-family: 'BuhunOneFree';
     src: url('Buhun-Retro-One-FREE-BF6958e5f59cf58.otf') format('opentype');
 }
 
+/* defines 10px margin at bottom of all h1-4 elements */
 h1,
 h2,
 h3,
@@ -23,6 +28,7 @@ h4 {
     margin-bottom: 1rem;
 }
 
+/* defines basic styling for all h1 elements */
 h1 {
     font-size: 5.4rem;
     font-family: 'BuhunOneFree';
@@ -35,26 +41,32 @@ h1 > span {
     font-weight: 500;
 }
 
+/* defines basic styling for all h2 elements */
 h2 {
     font-size: 4.2rem;
     margin-bottom: 4rem;
     font-weight: 700;
 }
 
+/* defines basic styling for all h3 elements */
 h3 {
     font-size: 2.8rem;
     font-weight: 500
 }
 
+/* makes it such that links don't have underline, have the same color and font as normal */
 a {
     text-decoration: none;
     color: inherit;
     font-family: inherit;
 }
 
+/* sets position for icons to relative */
 #content {
     position: relative;
 }
+
+/* defines size of icons */
 #content img {
     width: min(15vw, 15vh);
     height: min(15vw, 15vh);
@@ -64,12 +76,14 @@ a {
     min-height: 5rem;
 }
 
+/* sets position of account icon */
 #content #account {
     position: absolute;
     top: 5vh;
     right: 5vw;
 }
 
+/* sets position of daily reward icon */
 #content #daily-reward {
     position: absolute;
     top: 5vh;
@@ -78,6 +92,7 @@ a {
 
 /* UTILITIES */
 
+/* creates flexbox named container, used to style main elements in a web page */
 .container {
     width: 100vw;
     height: 100vh;
@@ -93,29 +108,35 @@ a {
     width: 100%;
 }
 
+/* creates column to put elements in */
 .flex-column {
     display: flex;
     flex-direction: column;
 }
 
+/* class that centers elements in a flex box */
 .flex-center {
     justify-content: center;
     align-items: center;
 }
 
+/* class that puts elements in a flex box to the left */
 .flex-left {
     justify-content: left;
     align-items: left;
 }
 
+/* centers content in a flexbox */
 .justify-center {
     justify-content: center;
 }
 
+/* centers text in a text box */
 .text-center {
     text-align: center;
 }
 
+/* creates class which will hide an element */
 .hidden {
     display: none;
 }
@@ -133,6 +154,7 @@ a {
     background-color: #FFAEC9;
 }
 
+/* creates effect when user's cursor hovers over a button */
 .btn:hover {
     cursor: pointer;
     box-shadow: 0 0.4rem 1.4rem 0 rgba(27, 192, 218, 0.5); /*rgba equivalent of #1BC0DA*/
@@ -140,12 +162,15 @@ a {
     transition: transform 150ms;
 }
 
+/* stops hover effect when button is disabled */
 .btn[disabled]:hover {
     cursor: not-allowed;
     box-shadow: none;
     transform: none;
 }
 
+/* creates the modal for the analysis page */
+/* isn't displayed until display is set to block in js script */
 .modal {
     display: none;
     position: fixed;
@@ -158,6 +183,7 @@ a {
     overflow: auto;
 }
 
+/* styles content inside of modals */
 .modal-content {
     background-color: #F2F2F2;
     margin: auto;
@@ -168,11 +194,13 @@ a {
     border-radius: 25px;
 }
 
+/* sets all text to black in modals */
 .modal-content,
 .modal-content * {
     color: #000000;
 }
 
+/* styles the cross to exit modals */
 .closeButton {
     color: #000000;
     float: right;
@@ -180,6 +208,7 @@ a {
     font-weight: bold;
 }
 
+/* creates effect when user's cursor hovers over a cross */
 .closeButton:hover,
 .closeButton:focus {
     color: #000000;

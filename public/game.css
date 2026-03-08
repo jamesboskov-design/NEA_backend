@@ -1,3 +1,4 @@
+/* styles boxes with choices inside */
 .choice-container {
     display: flex;
     margin-bottom: 3rem;
@@ -8,6 +9,7 @@
     font-weight: bold;
 }
 
+/* creates effect when user's cursor choice container over a cross */
 .choice-container:hover {
     cursor: pointer;
     box-shadow: 0 0.4rem 1.4rem 0 rgba(27, 192, 218, 0.5); /*rgba equivalent of #1BC0DA*/
@@ -15,6 +17,7 @@
     transition: transform 150ms;
 }
 
+/* styles letter before choice */
 .choice-prefix{
     padding: 1rem 2rem;
     background-color: #1BC0DA;
@@ -25,21 +28,25 @@
     padding: 1rem;
 }
 
+/* shows user they got an answer correct */
 .correct {
     background-color: #28A745;
 }
 
+/* shows user they got an answer incorrect */
 .incorrect {
     background-color: #DC3545;
 }
 
 /* HUD */
 
+/* displays content of hud with equal space between each element */
 #hud {
     display: flex;
     justify-content: space-around;
 }
 
+/* styles text labelling hud elements */
 .hud-prefix {
     text-align: center;
     font-size: 2rem;
@@ -53,18 +60,16 @@
     text-align: center;
 }
 
+/* Creates the outline of the progress bar */
 #progress-bar {
     width: 20rem;
     height: 4rem;
     border: 0.3rem solid #1BC0DA;
 }
 
+/* creates progress bar infill */
 #progressBarFull {
     height: 3.4rem;
     background-color: #1BC0DA;
     width: 0%;
-}
-
-#invis {
-    font-size: 5rem;
 }

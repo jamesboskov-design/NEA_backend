@@ -1,3 +1,4 @@
+/* styles the login and make an account buttons */
 #options {
     display: flex;
     justify-content: space-between;
@@ -5,23 +6,26 @@
     margin-left: 10vw;
 }
 
+/* centers the login and make an account buttons */
 #option {
     text-align: center;
     font-size: 2rem;
     text-align: center;
 }
 
+/* styles forms */
 fieldset {
     width: 30vw;
     height: 30vh;
     border: 0;
 }
 
-
+/* styles labels for input boxes */
 label {
     font-size: 3rem;
 }
 
+/* styles input boxes */
 input {
     width: 30vw;
     height: 10vh;
@@ -29,10 +33,12 @@ input {
     font-size: 2.25rem;
 }
 
+/* styles the submit button */
 .btn {
     width: 30vw;
 }
 
+/* styles the error message displayed when the user incurrs an error */
 .notice {
     font-size: 1.5rem;
     padding: 0.5rem 0;
@@ -44,6 +50,7 @@ input {
     background-color: #DC3545;
 }
 
+/* styles the notification sent to the user upon logging in/ making an account */
 .success {
     font-size: 1.5rem;
     padding: 0.5rem 0;

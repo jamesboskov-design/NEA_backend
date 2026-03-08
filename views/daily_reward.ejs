@@ -1,3 +1,4 @@
+<!-- setup of webpage -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -7,26 +8,34 @@
     <link rel="stylesheet" href="app.css">
     <link rel="stylesheet" href="daily_reward.css">
 </head>
+
 <body>
     <div id="content">
+        <!-- contains account and daily reward icons -->
         <a href="/account"><img src="user.png" alt="account" id="account"></a>
         <a href="/daily_reward"><img src="calendar.png" alt="daily reward" id="daily-reward"></a>
     </div>
     <div class="container">
         <div id="home" class="flex-center flex-column">
+            <!-- logo -->
             <h1><a href="/index">Quiz App</a></h1>
         </div>
     </div>
     <div class="container">
+        <!-- displays message to user if they aren't logged in -->
         <h2 id="notLoggedInMessage"></h2>
     </div>
+    <!-- contains the calendar -->
     <div class="calendar">
         <ul>
+            <!-- month name, dynamically updated in js file -->
             <li id="monthName" class="monthName"></li>
         </ul>
+        <!-- list contianing each day of the month -->
         <ol class="days">
         </ol>
     </div>
+    <!-- links to js script that updates page dynamically -->
     <script src="daily_rewards.js"></script>
 </body>
 </html>

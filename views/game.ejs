@@ -1,3 +1,4 @@
+<!-- setup of webpage -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -7,21 +8,26 @@
     <link rel="stylesheet" href="app.css">
     <link rel="stylesheet" href="game.css">
 </head>
+
 <body>
     <div class="container">
+        <!-- contains main elements of the page -->
         <div id="game" class="justify-center flex-column">
+            <!-- logo -->
             <div id="logo">
                 <h1 class="logo"><a href="/index">Quiz App</a></h1>
             </div>
+            <!-- where I define the different elements of the hud -->
             <div id="hud">
                 <div id="hud-item">
-                    <p id="progressText" class="hud-prefix">
-                    </p>
+                    <p id="progressText" class="hud-prefix"></p>
+                    <!-- progress bar -->
                     <div id="progress-bar">
                         <div id="progressBarFull"></div>
                     </div>
                 </div>
                 <div id="hud-item">
+                    <!-- score -->
                     <p class="hud-prefix">
                         Score
                     </p>
@@ -29,6 +35,7 @@
                     </h1>
                 </div>
                 <div id="hud-item">
+                    <!-- timer -->
                     <p class="hud-prefix">
                         Timer
                     </p>
@@ -37,12 +44,18 @@
                 </div>
             </div>
 
+            <!-- This is where the questions and answers are -->
+
+            <!-- question -->
             <h2 id="question" >What is the answer to this question?</h2>
-            <div class="choice-container" data-number="1">
-                <p class="choice-prefix">A</p>
-                <p class="choice-text" data-number="1">Choice 1</p>
+
+            <!-- answers -->
+            <div class="choice-container" data-number="1"> <!-- each answer is numbered 1-4 with a data-number -->
+                <p class="choice-prefix">A</p> <!-- Tells the user which answer it is -->
+                <p class="choice-text" data-number="1">Choice 1</p> <!-- where the actuall choice text goes -->
             </div>
 
+            <!-- same as above -->
             <div class="choice-container" data-number="2">
                 <p class="choice-prefix">B</p>
                 <p class="choice-text" data-number="2">Choice 2</p>
@@ -57,9 +70,9 @@
                 <p class="choice-prefix">D</p>
                 <p class="choice-text" data-number="4">Choice 4</p>
             </div>
-            <p id="invis"><% user.userid %></p>
         </div>
     </div>
+    <!-- link to js file which dynamically updates the file -->
     <script src="game.js"></script>
 </body>
 </html>

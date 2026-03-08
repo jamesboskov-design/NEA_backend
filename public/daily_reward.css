@@ -1,9 +1,11 @@
+/* decreases the size of the container class such that it is more suitable for the page */
 .container{
     max-height: 15rem;
     padding-top: 20vh;
     text-align: center;
 }
 
+/* styles the month name displayed at the top of the calendar */
 .monthName {
     display: grid;
     background-color: #f2f2f2;
@@ -13,16 +15,19 @@
     justify-items: center;
 }
 
+/* styles the list of days, makes it look more like a calendar */
 .days{
     display: grid;
     background-color: #f2f2f2;
     grid-template-columns: repeat(7, 1fr);
 }
 
+/* removes numbers and bullet points at the start of li elements */
 li {
     list-style: none;
 }
 
+/* overrides styling laid out in app.css to make the month name and days li elements have black text */
 .monthName,
 .monthName * {
     color: #000000;
@@ -34,10 +39,7 @@ li {
     font-size: 2rem;
 }
 
-.days li{
-    border: 0.1rem solid #000000;
-}
-
+/* styles the individual li elements in days */
 .days li{
     border: 0.1rem solid #000000;
     height: 14vh;
@@ -45,18 +47,22 @@ li {
     flex-direction: column;
 }
 
+/* adds padding to calendar element */
 .calendar {
     padding: 1rem;
 }
 
+/* allows some li elements to have a doubly thick border on the right */
 .days li.doubleRightBorder {
     border-right: 0.2rem solid #000000;
 }
 
+/* allows some li elements to have a doubly thick border on the bottom */
 .days li.doubleBottomBorder {
     border-bottom: 0.2rem solid #000000;
 }
 
+/* defines the size of image elements */
 .image {
     height: 10vh;
     width: 10vh
